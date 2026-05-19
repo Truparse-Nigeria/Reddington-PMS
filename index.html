@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Reddington PMS · Design File</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: A3 landscape; margin: 0; }
+  html, body { margin: 0; padding: 0; background: #F2EDE6; }
+  body { font-family: 'Manrope', system-ui, sans-serif; color: #1A1416; -webkit-font-smoothing: antialiased; }
+  .page {
+    width: 1684px; height: 1190px; /* A3 landscape @ 144dpi-ish — print scales to fit */
+    background: #F2EDE6;
+    padding: 60px 80px; box-sizing: border-box;
+    page-break-after: always; break-after: page;
+    display: flex; flex-direction: column;
+    position: relative;
+  }
+  .page:last-child { page-break-after: auto; }
+  .meta-row {
+    display: flex; align-items: baseline; justify-content: space-between;
+    border-bottom: 1px solid #E0D8CD; padding-bottom: 18px; margin-bottom: 28px;
+  }
+  .wordmark { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; letter-spacing: -0.01em; }
+  .meta-eyebrow { font-size: 11px; letter-spacing: 0.4em; color: #867B75; text-transform: uppercase; font-weight: 700; }
+  .meta-title  { font-family: 'Bricolage Grotesque', sans-serif; font-size: 36px; font-weight: 500; letter-spacing: -0.02em; margin-top: 6px; }
+  .meta-sub    { font-size: 13px; color: #5A4F4C; margin-top: 4px; }
+  .badge { font-size: 11px; font-weight: 700; letter-spacing: 0.3em; padding: 8px 14px; background: #fff; border: 1px solid #E8E2DA; border-radius: 99px; color: #A41E2A; text-transform: uppercase; }
+  .frame-wrap {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 20px 0;
+  }
+  .frame-shadow {
+    box-shadow: 0 30px 60px -20px rgba(20,15,15,0.18), 0 0 0 1px rgba(20,15,15,0.06);
+  }
+  .frame-caption {
+    text-align: center; font-size: 12.5px; color: #867B75; margin-top: 14px;
+    font-family: 'Manrope', sans-serif;
+  }
+  .footer-row {
+    position: absolute; bottom: 28px; left: 80px; right: 80px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11px; color: #867B75;
+    border-top: 1px solid #E0D8CD; padding-top: 14px;
+  }
+  /* Cover page */
+  .cover {
+    background: linear-gradient(165deg, #6B1320 0%, #A41E2A 65%, #8A1822 100%);
+    color: #fff;
+  }
+  .cover .meta-row { border-bottom-color: rgba(255,255,255,0.18); }
+  .cover .wordmark { color: #fff; }
+  .cover .badge { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.2); }
+  .cover-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .cover-headline { font-family: 'Bricolage Grotesque', sans-serif; font-size: 120px; line-height: 0.96; font-weight: 500; letter-spacing: -0.03em; max-width: 1200px; }
+  .cover-headline em { font-style: normal; color: #C9A961; }
+  .cover-lede { font-size: 18px; line-height: 1.55; margin-top: 28px; max-width: 800px; opacity: 0.85; }
+  .cover-stats { display: flex; gap: 80px; margin-top: 60px; }
+  .cover-stat-val { font-family: 'Bricolage Grotesque', sans-serif; font-size: 48px; font-weight: 500; letter-spacing: -0.02em; }
+  .cover-stat-lbl { font-size: 12px; opacity: 0.75; letter-spacing: 0.1em; text-transform: uppercase; margin-top: 4px; font-weight: 600; }
+  .cover .footer-row { border-top-color: rgba(255,255,255,0.18); color: rgba(255,255,255,0.7); }
+
+  /* TOC */
+  .toc-grid { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 50px 80px; align-content: center; padding: 0 40px; }
+  .toc-col h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500; letter-spacing: -0.015em; margin: 0 0 18px; }
+  .toc-item { display: flex; gap: 18px; padding: 14px 0; border-bottom: 1px solid #E8E2DA; align-items: baseline; }
+  .toc-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; font-weight: 500; color: #A41E2A; min-width: 50px; }
+  .toc-name { font-size: 17px; font-weight: 600; flex: 1; }
+  .toc-page { font-size: 12px; color: #867B75; }
+  .toc-meta { font-size: 11.5px; color: #867B75; margin-top: 2px; }
+  .toc-item .toc-stack { flex: 1; }
+
+  @media print {
+    body { background: #F2EDE6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .page { width: 100%; height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── COVER ─────────────────────────────────────────────────────────────── -->
+<div class="page cover">
+  <div class="meta-row">
+    <div class="wordmark">⛨ Reddington</div>
+    <div class="badge">Design File · v1.0</div>
+  </div>
+  <div class="cover-body">
+    <div class="meta-eyebrow" style="color: rgba(255,255,255,0.7)">Patient Management System</div>
+    <div class="cover-headline" style="margin-top: 18px;">
+      Care, coordinated<br/>
+      — from waiting<br/>
+      room to <em>refill.</em>
+    </div>
+    <div class="cover-lede">
+      The complete clinical operating system for Reddington Medical Centre.
+      7 mobile screens for patients · 7 web screens for clinical and admin staff.
+    </div>
+    <div class="cover-stats">
+      <div><div class="cover-stat-val">14</div><div class="cover-stat-lbl">Screens</div></div>
+      <div><div class="cover-stat-val">2</div><div class="cover-stat-lbl">Platforms</div></div>
+      <div><div class="cover-stat-val">A3</div><div class="cover-stat-lbl">Landscape pages</div></div>
+      <div><div class="cover-stat-val">May 2026</div><div class="cover-stat-lbl">Release</div></div>
+    </div>
+  </div>
+  <div class="footer-row"><span>Reddington Medical · Confidential</span><span>Page 01 · Cover</span></div>
+</div>
+
+<!-- ── TOC ───────────────────────────────────────────────────────────────── -->
+<div class="page">
+  <div class="meta-row">
+    <div>
+      <div class="meta-eyebrow">Contents</div>
+      <div class="meta-title">Screens at a glance</div>
+      <div class="meta-sub">14 frames · 2 platforms · native-size export</div>
+    </div>
+    <div class="badge">Index</div>
+  </div>
+  <div class="toc-grid">
+    <div class="toc-col">
+      <h3>Patient mobile app</h3>
+      <div class="toc-item"><span class="toc-num">M1</span><div class="toc-stack"><div class="toc-name">Sign in</div><div class="toc-meta">Onboarding · biometric</div></div><span class="toc-page">p. 3</span></div>
+      <div class="toc-item"><span class="toc-num">M2</span><div class="toc-stack"><div class="toc-name">Home dashboard</div><div class="toc-meta">Next appointment · quick actions · meds</div></div><span class="toc-page">p. 4</span></div>
+      <div class="toc-item"><span class="toc-num">M3</span><div class="toc-stack"><div class="toc-name">Book appointment</div><div class="toc-meta">3-step · specialty · doctor · time</div></div><span class="toc-page">p. 5</span></div>
+      <div class="toc-item"><span class="toc-num">M4</span><div class="toc-stack"><div class="toc-name">Appointment detail</div><div class="toc-meta">Doctor · location · preparation</div></div><span class="toc-page">p. 6</span></div>
+      <div class="toc-item"><span class="toc-num">M5</span><div class="toc-stack"><div class="toc-name">Medical records</div><div class="toc-meta">Lab · imaging · vaccinations</div></div><span class="toc-page">p. 7</span></div>
+      <div class="toc-item"><span class="toc-num">M6</span><div class="toc-stack"><div class="toc-name">Prescriptions</div><div class="toc-meta">Schedule · refill flow</div></div><span class="toc-page">p. 8</span></div>
+      <div class="toc-item"><span class="toc-num">M7</span><div class="toc-stack"><div class="toc-name">Payments &amp; bills</div><div class="toc-meta">Outstanding · paid · HMO</div></div><span class="toc-page">p. 9</span></div>
+    </div>
+    <div class="toc-col">
+      <h3>Staff web console</h3>
+      <div class="toc-item"><span class="toc-num">W1</span><div class="toc-stack"><div class="toc-name">Staff sign in</div><div class="toc-meta">Role-aware · split-screen brand</div></div><span class="toc-page">p. 10</span></div>
+      <div class="toc-item"><span class="toc-num">W2</span><div class="toc-stack"><div class="toc-name">Admin dashboard</div><div class="toc-meta">KPIs · flow · today's queue</div></div><span class="toc-page">p. 11</span></div>
+      <div class="toc-item"><span class="toc-num">W3</span><div class="toc-stack"><div class="toc-name">Patient registry</div><div class="toc-meta">Table + registration drawer</div></div><span class="toc-page">p. 12</span></div>
+      <div class="toc-item"><span class="toc-num">W4</span><div class="toc-stack"><div class="toc-name">Appointment calendar</div><div class="toc-meta">Week view · multi-doctor</div></div><span class="toc-page">p. 13</span></div>
+      <div class="toc-item"><span class="toc-num">W5</span><div class="toc-stack"><div class="toc-name">Doctor consultation</div><div class="toc-meta">SOAP notes · vitals · plan</div></div><span class="toc-page">p. 14</span></div>
+      <div class="toc-item"><span class="toc-num">W6</span><div class="toc-stack"><div class="toc-name">Pharmacy</div><div class="toc-meta">Rx queue · stock</div></div><span class="toc-page">p. 15</span></div>
+      <div class="toc-item"><span class="toc-num">W7</span><div class="toc-stack"><div class="toc-name">Laboratory</div><div class="toc-meta">Kanban · samples · approval</div></div><span class="toc-page">p. 16</span></div>
+    </div>
+  </div>
+  <div class="footer-row"><span>Reddington Medical · Confidential</span><span>Page 02 · Contents</span></div>
+</div>
+
+<!-- ── SCREEN PAGES (placeholders filled by script) ──────────────────────── -->
+<div id="screen-pages"></div>
+
+<!-- React app to render each screen -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="browser-window.jsx"></script>
+<script type="text/babel" src="brand.jsx"></script>
+<script type="text/babel" src="icons.jsx"></script>
+<script type="text/babel" src="mobile-app.jsx"></script>
+<script type="text/babel" src="web-app.jsx"></script>
+
+<script type="text/babel">
+const SCREENS = [
+  { kind: 'M', n: 1, id: 'login',         name: 'Sign in',              meta: 'Welcome back · biometric option' },
+  { kind: 'M', n: 2, id: 'home',          name: 'Home dashboard',       meta: 'Next appointment · quick actions · medications · recent results' },
+  { kind: 'M', n: 3, id: 'book',          name: 'Book appointment',     meta: 'Three-step flow: specialty → doctor → date & time' },
+  { kind: 'M', n: 4, id: 'apptDetails',   name: 'Appointment detail',   meta: 'Doctor card · location · preparation checklist' },
+  { kind: 'M', n: 5, id: 'records',       name: 'Medical records',      meta: 'Lab · imaging · vaccinations · filter chips' },
+  { kind: 'M', n: 6, id: 'prescriptions', name: 'Prescriptions',        meta: "Today's schedule · active meds · refill in one tap" },
+  { kind: 'M', n: 7, id: 'payments',      name: 'Payments & bills',     meta: 'Outstanding balance · HMO status · pay flow' },
+  { kind: 'W', n: 1, id: 'login',         name: 'Staff sign in',        meta: 'Role-aware (Doctor / Nurse / Admin / Pharm / Lab)' },
+  { kind: 'W', n: 2, id: 'dashboard',     name: 'Admin dashboard',      meta: 'KPIs · patient flow · department load · today queue' },
+  { kind: 'W', n: 3, id: 'patients',      name: 'Patient registry',     meta: 'Searchable table · registration drawer · pagination' },
+  { kind: 'W', n: 4, id: 'calendar',      name: 'Appointment calendar', meta: 'Week view · multi-doctor · colour-coded events' },
+  { kind: 'W', n: 5, id: 'consult',       name: 'Doctor consultation',  meta: 'SOAP notes · vitals · diagnoses · plan items' },
+  { kind: 'W', n: 6, id: 'pharmacy',      name: 'Pharmacy',             meta: 'Rx queue · live stock with batch & expiry' },
+  { kind: 'W', n: 7, id: 'lab',           name: 'Laboratory',           meta: 'Kanban: awaiting → collected → processing → ready' },
+];
+
+function Page({ s, idx }) {
+  const isMobile = s.kind === 'M';
+  const platform = isMobile ? 'iOS · 402 × 874' : 'Web · 1180 × 740';
+  return (
+    <div className="page">
+      <div className="meta-row">
+        <div>
+          <div className="meta-eyebrow">{isMobile ? 'Mobile · Patient' : 'Web · Staff'} · {s.kind}{s.n}</div>
+          <div className="meta-title">{s.name}</div>
+          <div className="meta-sub">{s.meta}</div>
+        </div>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'baseline' }}>
+          <div className="badge">{platform}</div>
+        </div>
+      </div>
+      <div className="frame-wrap">
+        <div className="frame-shadow" style={isMobile ? { borderRadius: 48 } : { borderRadius: 14 }}>
+          {isMobile
+            ? <MobileApp initialScreen={s.id} dark={false} />
+            : <WebApp initialScreen={s.id} dark={false} />}
+        </div>
+      </div>
+      <div className="footer-row">
+        <span>Reddington Medical · Patient Management System</span>
+        <span>Page {String(idx + 3).padStart(2, '0')} · {s.kind}{s.n} {s.name}</span>
+      </div>
+    </div>
+  );
+}
+
+const host = document.getElementById('screen-pages');
+SCREENS.forEach((s, i) => {
+  const div = document.createElement('div');
+  host.appendChild(div);
+  ReactDOM.createRoot(div).render(<Page s={s} idx={i} />);
+});
+</script>
+
+</body>
+</html>
